@@ -10575,6 +10575,17 @@ s:[[`Self and Identity in Modern Psychology and Indian Thought (1998)`,`Paranjpe
 #settingscog:focus-visible { outline: 2px solid var(--hl-bg); outline-offset: -2px; }
 .crumbs { padding-right: 44px; }
 
+/* settings pop-up */
+#setmodal { box-sizing: border-box; width: min(680px, calc(100vw - 32px)); max-height: min(86vh, 900px); margin: auto; padding: 24px; border: 1px solid var(--line); border-radius: 16px; background: var(--bg); color: var(--ink); overflow-y: auto; overscroll-behavior: contain; box-shadow: 0 24px 60px rgba(0,0,0,.35); }
+#setmodal::backdrop { background: rgba(10, 20, 14, .55); }
+#setmodal #settingsview { gap: 16px; }
+#setmodal #settingsview h1 { font-size: clamp(1.6rem, 4vw, 2.1rem); padding-right: 48px; }
+#setclose { position: sticky; top: 0; float: right; z-index: 2; display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; margin: -8px -8px 0 0; padding: 0; border: 1px solid var(--line); border-radius: 50%; background: var(--paper); color: var(--ink); cursor: pointer; }
+#setclose:hover { border-color: var(--ink); }
+#setclose:focus-visible { outline: 3px solid var(--c3); outline-offset: 2px; }
+:root.modalopen { overflow: hidden; }
+@media (max-width: 640px) { #setmodal { padding: 18px 16px; } }
+
 /* settings tab: pinned to the bottom of the left menu on desktop */
 @media (min-width: 1100px) and (hover: hover) and (pointer: fine) {
   #settingscog { display: none; }
@@ -15457,12 +15468,45 @@ th { background: var(--bg); }
   /* ---------- settings: a tab at the bottom of the left menu on desktop, a cog beside the breadcrumb elsewhere ---------- */
   var settingsView = document.getElementById('settingsview');
   var COG = '<svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58c.18-.14.23-.41.12-.61l-1.92-3.32c-.12-.22-.37-.29-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54c-.04-.24-.24-.41-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58c-.18.14-.23.41-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/></svg>';
+  /* settings open in a modal pop-up over the current page, not as a page of their own */
+  var setModal = document.createElement('dialog');
+  setModal.id = 'setmodal'; setModal.setAttribute('aria-label', TT('Settings'));
+  var setClose = document.createElement('button');
+  setClose.type = 'button'; setClose.id = 'setclose'; setClose.setAttribute('aria-label', TT('Close')); setClose.title = TT('Close');
+  setClose.innerHTML = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 6 L18 18 M18 6 L6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>';
+  setModal.appendChild(setClose);
+  setModal.appendChild(settingsView);
+  document.body.appendChild(setModal);
+  settingsView.hidden = false;
+  function setCurrent(on) { settingsBtns.forEach(function (b) { if (on) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); }); }
+  function openSettings() {
+    if (setModal.open) return;
+    if (setModal.showModal) setModal.showModal(); else setModal.setAttribute('open', '');
+    document.documentElement.classList.add('modalopen');
+    setModal.scrollTop = 0;
+    setCurrent(true);
+    loadVisitorTotals();
+    var prev = lastCounted; countView('settings'); lastCounted = prev;
+  }
+  /* clean up straight away rather than waiting for the dialog's close event, which some browsers deliver late */
+  function closeSettings() { if (setModal.close) setModal.close(); else setModal.removeAttribute('open'); onSetClosed(); }
+  function onSetClosed() { document.documentElement.classList.remove('modalopen'); setCurrent(false); }
+  setModal.addEventListener('close', onSetClosed);
+  setModal.addEventListener('cancel', function (e) { e.preventDefault(); closeSettings(); });
+  setClose.addEventListener('click', closeSettings);
+  /* a click on the dimmed backdrop (outside the box) closes it */
+  setModal.addEventListener('click', function (e) {
+    if (e.target !== setModal) return;
+    var r = setModal.getBoundingClientRect();
+    if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) closeSettings();
+  });
   var settingsBtns = ['settingstab', 'settingscog'].map(function (id) {
     var b = document.createElement('button');
-    b.type = 'button'; b.id = id; b.dataset.go = 'settings';
+    b.type = 'button'; b.id = id; b.setAttribute('aria-haspopup', 'dialog');
     b.setAttribute('aria-label', TT('Settings')); b.title = TT('Settings');
     b.innerHTML = (id === 'settingstab' ? '<span class="slabel"></span>' : '') + COG;
     if (id === 'settingstab') b.querySelector('.slabel').textContent = TT('Settings');
+    b.addEventListener('click', openSettings);
     return b;
   });
   document.getElementById('topmore').appendChild(settingsBtns[0]);
@@ -15515,10 +15559,11 @@ th { background: var(--bg); }
 
   function show(token, scroll) {
     token = token || 'home';
-    var kind = token === 'settings' ? 'settings' : token === 'vineet' ? 'about' : token === 'sessionals' ? 'sessionals' : token === 'revise' ? 'revise' : token === 'quiz' ? 'quiz' : token === 'search' ? 'search' :
+    /* old #settings links and bookmarks: open the pop-up over the home page */
+    if (token === 'settings') { openSettings(); token = 'home'; }
+    var kind = token === 'vineet' ? 'about' : token === 'sessionals' ? 'sessionals' : token === 'revise' ? 'revise' : token === 'quiz' ? 'quiz' : token === 'search' ? 'search' :
       (token === 'psychologists' || token === 'timeline' || token === 'compare' || token.indexOf('who_') === 0 || token.indexOf('cmp~') === 0) ? 'psy' : 'sem';
-    [psyView, profView, aboutView, settingsView, reviseView, searchView, timelineView, cmpView, quizView, sessView].forEach(function (v) { v.hidden = true; });
-    settingsBtns.forEach(function (b) { if (kind === 'settings') b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
+    [psyView, profView, aboutView, reviseView, searchView, timelineView, cmpView, quizView, sessView].forEach(function (v) { v.hidden = true; });
     all('button', maintabs).forEach(function (b) {
       var g = b.dataset.go, on = g === 'vineet' ? kind === 'about' : g === 'sessionals' ? kind === 'sessionals' : g === 'revise' ? kind === 'revise' : g === 'quiz' ? kind === 'quiz' : g === 'psychologists' ? kind === 'psy' : g === 'home' ? kind === 'sem' : false;
       b.setAttribute('aria-selected', on ? 'true' : 'false');
@@ -15528,8 +15573,7 @@ th { background: var(--bg); }
       semesters.concat(subjects, units).forEach(function (x) { x.hidden = true; });
       subtabs.innerHTML = ''; utabs.innerHTML = ''; utabs.hidden = true;
       var h = crumb('MA Psychology', 'home');
-      if (kind === 'settings') { settingsView.hidden = false; h += crumb('Settings'); loadVisitorTotals(); }
-      else if (kind === 'about') { aboutView.hidden = false; h += crumb('Vineet Kumar'); }
+      if (kind === 'about') { aboutView.hidden = false; h += crumb('Vineet Kumar'); }
       else if (kind === 'sessionals') { sessView.hidden = false; h += crumb('Exam'); }
       else if (kind === 'quiz') { quizView.hidden = false; renderQuiz(); h += crumb('Quiz'); }
       else if (kind === 'revise') { reviseView.hidden = false; initRevise(); h += crumb('Revise'); }
