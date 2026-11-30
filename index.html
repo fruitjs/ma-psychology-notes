@@ -10599,6 +10599,46 @@ s:[[`Self and Identity in Modern Psychology and Indian Thought (1998)`,`Paranjpe
   :root.navcollapsed #settingstab .slabel { display: none; }
 }
 
+/* phones and tablets: a hamburger button beside the breadcrumb opens the menus as a drawer from the left */
+#menubtn, #menuscrim, .menuhead { display: none; }
+@media not all and (min-width: 1100px) and (hover: hover) and (pointer: fine) {
+  #menubtn { position: absolute; top: 3px; left: -6px; z-index: 1; display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; padding: 0; border: 0; border-radius: 8px; background: transparent; color: var(--nav-fg); cursor: pointer; pointer-events: auto; }
+  #menubtn:hover { background: rgba(255,255,255,.12); }
+  #menubtn:focus-visible { outline: 2px solid var(--hl-bg); outline-offset: -2px; }
+  .crumbs { padding-left: 38px; min-height: 26px; }
+  .topmore, .topbar.compact .topmore {
+    position: fixed; top: 0; left: 0; bottom: 0; z-index: 41; width: min(330px, 86vw); box-sizing: border-box;
+    display: flex; flex-direction: column; gap: 14px;
+    padding: calc(12px + env(safe-area-inset-top, 0px)) 14px calc(18px + env(safe-area-inset-bottom, 0px));
+    overflow-y: auto; overscroll-behavior: contain; background: var(--nav); color: var(--nav-fg); box-shadow: 8px 0 30px rgba(0,0,0,.35);
+    opacity: 1; visibility: hidden; transform: translateX(-102%); pointer-events: auto;
+    transition: transform .25s ease, visibility 0s linear .25s;
+  }
+  :root.menuopen .topmore, :root.menuopen .topbar.compact .topmore { visibility: visible; transform: none; transition: transform .25s ease; }
+  #menuscrim { position: fixed; inset: 0; z-index: 40; display: block; background: rgba(10,20,14,.55); opacity: 0; visibility: hidden; pointer-events: auto; transition: opacity .25s, visibility 0s linear .25s; }
+  :root.menuopen #menuscrim { opacity: 1; visibility: visible; transition: opacity .25s; }
+  :root.menuopen { overflow: hidden; }
+  .menuhead { display: flex; flex: 0 0 auto; align-items: center; justify-content: space-between; gap: 10px; }
+  .menuhead b { font-family: var(--display); font-weight: 800; font-size: 1.15rem; color: var(--nav-fg); }
+  #menuclose { display: flex; align-items: center; justify-content: center; flex: 0 0 auto; width: 40px; height: 40px; padding: 0; border: 1px solid rgba(255,255,255,.25); border-radius: 50%; background: transparent; color: var(--nav-fg); cursor: pointer; }
+  #menuclose:hover { background: rgba(255,255,255,.12); }
+  #menuclose:focus-visible { outline: 2px solid var(--hl-bg); outline-offset: 2px; }
+  .maintabs { flex-direction: column; flex-wrap: nowrap; align-items: stretch; gap: 2px; padding-top: 0; border-bottom: 0; }
+  #maintabs > button { display: flex; justify-content: space-between; align-items: center; gap: 10px; width: 100%; box-sizing: border-box; text-align: left; padding: 11px 12px; border: 0; border-left: 3px solid transparent; border-radius: 0 6px 6px 0; white-space: normal; }
+  #maintabs > button[aria-selected="true"] { border-left-color: var(--hl-bg); background: rgba(255,255,255,.08); }
+  .gsearch { order: -1; width: 100%; min-width: 0; min-height: 42px; margin: 0 0 10px; }
+  .subtabs { flex-direction: column; flex-wrap: nowrap; gap: 4px; padding: 12px 0 0; border-top: 1px solid rgba(255,255,255,.15); }
+  .subtabs:empty, .utabs:empty { display: none; }
+  .subtabs button { text-align: left; border-radius: 6px; padding: 9px 12px; }
+  .utabs { flex-direction: column; overflow: visible; gap: 2px; padding: 12px 0 0; border-top: 1px solid rgba(255,255,255,.15); }
+  .utabs button { flex: none; text-align: left; padding: 9px 12px; border-bottom: 0; border-left: 3px solid transparent; }
+  .utabs button[aria-selected="true"] { border-left-color: var(--hl-bg); border-bottom-color: transparent; background: rgba(255,255,255,.08); }
+  .topmore > #settingstab { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex: 0 0 auto; margin: auto -14px 0; padding: 14px 17px 2px 23px; border: 0; border-top: 1px solid rgba(255,255,255,.15); background: transparent; color: var(--nav-fg); font-family: var(--display); font-weight: 700; font-size: 0.95rem; text-align: left; cursor: pointer; }
+  .topmore > #settingstab:focus-visible { outline: 2px solid var(--hl-bg); outline-offset: -2px; }
+}
+@media (prefers-reduced-motion: reduce) { #menuscrim { transition: none !important; } }
+@media print { #menubtn, #menuscrim { display: none !important; } }
+
 /* type */
 body { font-size: 16.5px; line-height: 1.65; }
 h1 { font-weight: 800; letter-spacing: -0.025em; }
@@ -15375,6 +15415,69 @@ th { background: var(--bg); }
       setNav(c);
       try { localStorage.setItem('tp-nav', c ? 'collapsed' : 'open'); } catch (e) {}
     });
+  })();
+
+  /* ---------- phones and tablets: hamburger button opens the menus as a drawer ---------- */
+  (function () {
+    var root = document.documentElement, more = document.getElementById('topmore'), crumbs = document.getElementById('crumbs');
+    var wide = window.matchMedia('(min-width: 1100px) and (hover: hover) and (pointer: fine)');
+    var btn = document.createElement('button');
+    btn.type = 'button'; btn.id = 'menubtn';
+    btn.innerHTML = '<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>';
+    btn.setAttribute('aria-controls', 'topmore'); btn.setAttribute('aria-expanded', 'false');
+    btn.setAttribute('aria-label', TT('Open menu')); btn.title = TT('Open menu');
+    crumbs.insertAdjacentElement('beforebegin', btn);
+    var scrim = document.createElement('div'); scrim.id = 'menuscrim';
+    more.insertAdjacentElement('beforebegin', scrim);
+    var head = document.createElement('div'); head.className = 'menuhead';
+    var title = document.createElement('b'); title.textContent = TT('Menu');
+    var close = document.createElement('button');
+    close.type = 'button'; close.id = 'menuclose';
+    close.innerHTML = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>';
+    close.setAttribute('aria-label', TT('Close menu')); close.title = TT('Close menu');
+    head.appendChild(title); head.appendChild(close);
+    more.insertBefore(head, more.firstChild);
+    function isOpen() { return root.classList.contains('menuopen'); }
+    function setOpen(o, refocus) {
+      if (o && wide.matches) return;
+      root.classList.toggle('menuopen', o);
+      btn.setAttribute('aria-expanded', o ? 'true' : 'false');
+      if (o) {
+        more.setAttribute('role', 'dialog'); more.setAttribute('aria-modal', 'true'); more.setAttribute('aria-label', TT('Menu'));
+        more.scrollTop = 0;
+        var cur = more.querySelector('#utabs [aria-selected="true"]') || more.querySelector('#subtabs [aria-selected="true"]');
+        if (cur && cur.offsetTop + cur.offsetHeight > more.clientHeight - 70) more.scrollTop = cur.offsetTop + cur.offsetHeight - more.clientHeight + 70;
+        close.focus({ preventScroll: true });
+      } else {
+        more.removeAttribute('role'); more.removeAttribute('aria-modal'); more.removeAttribute('aria-label');
+        if (refocus) btn.focus({ preventScroll: true });
+      }
+    }
+    btn.addEventListener('click', function () { setOpen(!isOpen()); });
+    close.addEventListener('click', function () { setOpen(false, true); });
+    scrim.addEventListener('click', function () { setOpen(false, true); });
+    /* choosing anything in the drawer takes you there and closes it */
+    more.addEventListener('click', function (e) {
+      if (!isOpen()) return;
+      var b = e.target.closest('button');
+      if (b && b !== close && b.id !== 'navtoggle') setTimeout(function () { setOpen(false); }, 0);
+    });
+    more.addEventListener('keydown', function (e) {
+      if (isOpen() && e.key === 'Enter' && e.target.id === 'gsearch') { e.target.blur(); setOpen(false); }
+    });
+    document.addEventListener('keydown', function (e) {
+      if (!isOpen()) return;
+      if (e.key === 'Escape' && e.target.id !== 'gsearch') { e.preventDefault(); setOpen(false, true); return; }
+      if (e.key !== 'Tab') return;
+      var f = Array.prototype.filter.call(more.querySelectorAll('button, input, select, a[href]'), function (el) { return el.offsetParent !== null && !el.disabled; });
+      if (!f.length) return;
+      var first = f[0], lastEl = f[f.length - 1];
+      if (!more.contains(document.activeElement)) { e.preventDefault(); first.focus(); }
+      else if (e.shiftKey && document.activeElement === first) { e.preventDefault(); lastEl.focus(); }
+      else if (!e.shiftKey && document.activeElement === lastEl) { e.preventDefault(); first.focus(); }
+    });
+    var onWide = function () { if (wide.matches && isOpen()) setOpen(false); };
+    if (wide.addEventListener) wide.addEventListener('change', onWide); else if (wide.addListener) wide.addListener(onWide);
   })();
 
   /* ---------- timeline ---------- */
