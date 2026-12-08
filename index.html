@@ -15755,7 +15755,10 @@ th { background: var(--bg); }
         ['OR: Elucidate George Kelly’s philosophical assumption of ‘Constructive Alternativism’ and his Fundamental Postulate. Critically examine supporting corollaries to explain how individuals anticipate events and construct reality.', 'जॉर्ज केली के दार्शनिक सिद्धांत \'रचनात्मक वैकल्पिकवाद\' और उनके मूलभूत सिद्धांत की व्याख्या कीजिए। व्यक्तियों द्वारा घटनाओं का पूर्वानुमान लगाने और वास्तविकता का निर्माण करने के तरीके को समझाने के लिए सहायक सिद्धांतों का आलोचनात्मक परीक्षण कीजिए।', 'ODER: Erläutern Sie George Kellys philosophische Annahme des „konstruktiven Alternativismus“ (Constructive Alternativism) und sein Fundamentalpostulat. Untersuchen Sie die unterstützenden Korollarien kritisch, um zu erklären, wie Menschen Ereignisse antizipieren und Wirklichkeit konstruieren.', 'u5-kelly', 'Constructive alternativism']] }
     ] }
   };
-  /* Semester end exam papers, same format as SPAPERS. */
+  function sessLink(tab, find, label) {
+    return '<a class="getans" href="#' + tab + '" data-go="' + tab + '" data-find="' + esc(find) + '">' + esc(TT(label)) + '</a>';
+  }
+  /* Semester end (ODD semester) papers. Old papers carry the old paper code; a question with no unit tab is outside the current notes. */
   var EPAPERS = {
     'MPY26-C101': { exam: 'Semester end · Dec 2026', time: '3 hours', marks: 70, sections: [
       { name: 'Section A · Very short answer', rule: 'Answer all five questions in a few words (5 × 2 = 10 marks).', qs: [
@@ -15782,24 +15785,47 @@ th { background: var(--bg); }
         ['OR: Explain the meaning, types, characteristics and classification of emotions. Discuss Paul Ekman’s primary emotions.', 'अथवा: संवेगों के अर्थ, प्रकार, विशेषताओं तथा वर्गीकरण की व्याख्या कीजिए। पॉल एकमैन के प्राथमिक संवेगों की चर्चा कीजिए।', 'ODER: Erläutern Sie Bedeutung, Arten, Merkmale und Klassifikation von Emotionen. Erörtern Sie Paul Ekmans Primäremotionen.', 'f5', 'Types and classification', ['f5-ekman', 'The six emotions in detail', 'Ekman’s primary emotions']],
         ['Discuss the major social motives: achievement, affiliation, approval and power. Explain how these motives influence an individual’s behaviour in everyday life.', 'प्रमुख सामाजिक अभिप्रेरकों, उपलब्धि, संबद्धता, अनुमोदन तथा शक्ति की चर्चा कीजिए। व्याख्या कीजिए कि ये अभिप्रेरक दैनिक जीवन में व्यक्ति के व्यवहार को किस प्रकार प्रभावित करते हैं।', 'Erörtern Sie die wichtigsten sozialen Motive: Leistung, Anschluss, Anerkennung und Macht. Erklären Sie, wie diese Motive das Verhalten eines Menschen im Alltag beeinflussen.', 'f4-social', ''],
         ['OR: A person experiences a rapid heartbeat, sweating and fear after seeing a dangerous situation. Explain this experience with reference to the James–Lange, Cannon–Bard and Schachter–Singer theories of emotion.', 'अथवा: एक व्यक्ति किसी खतरनाक परिस्थिति को देखकर तेज हृदय गति, पसीना आना तथा भय का अनुभव करता है। संवेगों के जेम्स–लैंग, कैनन–बार्ड तथा शैक्टर–सिंगर सिद्धांतों के संदर्भ में इस अनुभव की व्याख्या कीजिए।', 'ODER: Ein Mensch erlebt beim Anblick einer gefährlichen Situation Herzrasen, Schwitzen und Angst. Erklären Sie dieses Erleben anhand der Emotionstheorien von James–Lange, Cannon–Bard und Schachter–Singer.', 'f5-theories', '']] }
+    ] },
+    'MPY26-C102': { exam: 'Semester end · Dec 2025', note: 'Old paper code MPY-C113, set before the NEP 2026 syllabus. Questions without a link are not in the current notes.', time: '3 hours', marks: 70, sections: [
+      { name: 'Section A · Short answer', rule: 'Answer any five in about 150 words (5 × 6 = 30 marks).', qs: [
+        ['What do you mean by Survey method?', 'सर्वेक्षण विधि से आपका क्या मतलब है?', 'Was versteht man unter der Umfragemethode (Survey)?', 'r2-descriptive', ''],
+        ['Explain various levels of Social Psychology.', 'सामाजिक मनोविज्ञान के विभिन्न स्तरों की व्याख्या करें।', 'Erläutern Sie die verschiedenen Ebenen der Sozialpsychologie.', 's1-overview', 'Scope: what it studies'],
+        ['Explain Field study in detail.', 'क्षेत्र अध्ययन को विस्तार से समझाइए।', 'Erläutern Sie die Feldstudie ausführlich.', 'r2-experimental', ''],
+        ['Explain Basic principles of Socialization.', 'समाजीकरण के मूल तत्वों की व्याख्या करें।', 'Erläutern Sie die Grundprinzipien der Sozialisation.', '', ''],
+        ['Explain the importance of Social Psychology.', 'सामाजिक मनोविज्ञान के महत्व को समझाइए।', 'Erläutern Sie die Bedeutung der Sozialpsychologie.', 's1-overview', 'Importance'],
+        ['Explain Prejudice and its causes.', 'पूर्वाग्रह और इसके कारणों के बारे में बताएं।', 'Erläutern Sie Vorurteile und ihre Ursachen.', 's4-prejudice', 'Causes of prejudice'],
+        ['Explain Festinger’s Cognitive Dissonance Theory.', 'फेस्टिंगर के संज्ञानात्मक विसंगति सिद्धांत की व्याख्या करें।', 'Erläutern Sie Festingers Theorie der kognitiven Dissonanz.', 's3-dissonance', ''],
+        ['Explain Gender Issues in society.', 'समाज में लैंगिक मुद्दों की व्याख्या करें।', 'Erläutern Sie Geschlechterfragen in der Gesellschaft.', '', ''],
+        ['Explain the factors creating non-conformity.', 'गैर-अनुरूपता पैदा करने वाले कारकों की व्याख्या करें।', 'Erläutern Sie die Faktoren, die Nonkonformität hervorrufen.', 's5-bias', 'The consistent minority'],
+        ['How can we reduce Deprivation from society?', 'हम समाज से वंचन कैसे कम कर सकते हैं?', 'Wie können wir Deprivation in der Gesellschaft verringern?', '', '']] },
+      { name: 'Section B · Long answer', rule: 'Answer any four in detail (4 × 10 = 40 marks).', qs: [
+        ['Explain Heider’s Balance Theory.', 'हेइडर के संतुलन सिद्धांत को समझाइये।', 'Erläutern Sie Heiders Balancetheorie.', '', ''],
+        ['Explain various theories of Socialization.', 'समाजीकरण के विभिन्न सिद्धांतों की व्याख्या करें।', 'Erläutern Sie verschiedene Theorien der Sozialisation.', '', ''],
+        ['Explain the factors affecting Attitude change.', 'दृष्टिकोण परिवर्तन को प्रभावित करने वाले कारकों की व्याख्या करें।', 'Erläutern Sie die Faktoren, die Einstellungsänderungen beeinflussen.', 's4-change', ''],
+        ['What are various theoretical approaches to prejudice?', 'पूर्वाग्रह के विभिन्न सैद्धांतिक दृष्टिकोण क्या हैं?', 'Welche theoretischen Ansätze zu Vorurteilen gibt es?', 's4-prejudice', 'Causes of prejudice'],
+        ['Describe various ways of the Socialization process.', 'समाजीकरण प्रक्रिया के विभिन्न तरीकों का वर्णन करें।', 'Beschreiben Sie verschiedene Wege des Sozialisationsprozesses.', '', ''],
+        ['Explain the causing factors of prejudice and how we can reduce it.', 'पूर्वाग्रह के कारणों को बताएं और हम इसे कैसे कम कर सकते हैं।', 'Erläutern Sie die Ursachen von Vorurteilen und wie wir sie verringern können.', 's4-prejudice', 'Causes of prejudice', ['s4-reducing', 'Contact hypothesis: contact works under four conditions', 'How to reduce it']],
+        ['Explain the causes and measures for alleviating Poverty.', 'गरीबी के कारणों और उसे कम करने के उपायों के बारे में बताएं।', 'Erläutern Sie die Ursachen der Armut und Maßnahmen zu ihrer Linderung.', '', ''],
+        ['Elaborate various factors influencing conformity.', 'अनुरूपता को प्रभावित करने वाले विभिन्न कारकों के बारे में विस्तार से बताएं।', 'Erläutern Sie ausführlich die verschiedenen Faktoren, die Konformität beeinflussen.', 's5-overview', 'Factors affecting conformity']] }
     ] }
   };
-  function sessLink(tab, find, label) {
-    return '<a class="getans" href="#' + tab + '" data-go="' + tab + '" data-find="' + esc(find) + '">' + esc(TT(label)) + '</a>';
-  }
   function sessPaper(code, title, P, pre) {
     return '<details class="block sesspaper" id="' + (pre || 'sp-') + code + '"><summary><span class="sesshead"><span class="eyebrow">' + code + ' · ' + esc(TT(P.exam)) + '</span><h3>' + esc(TT(title)) + '</h3></span></summary><div>' +
       '<p class="cap">' + esc(TT('M.A./M.Sc. Psychology, Semester I') + ' · ' + TT('Time') + ': ' + TT(P.time) + ' · ' + TT('Max. marks') + ': ' + P.marks) + '</p>' +
+      (P.note ? '<p class="cap">' + esc(TT(P.note)) + '</p>' : '') +
       P.sections.map(function (sec) {
         return '<div style="display:flex;flex-direction:column;gap:8px"><h4>' + esc(TT(sec.name)) + '</h4><p class="cap">' + esc(TT(sec.rule)) + '</p><ol style="margin:0;padding-left:1.3em;display:flex;flex-direction:column;gap:10px">' +
           sec.qs.map(function (q) {
-            return '<li><span' + (SIDX === 1 ? ' lang="hi"' : '') + '>' + esc(q[SIDX] || q[0]) + '</span> ' + sessLink(q[3], q[4], 'Get The Answer') + (q[5] ? ' ' + sessLink(q[5][0], q[5][1], q[5][2]) : '') + '</li>';
+            return '<li><span' + (SIDX === 1 ? ' lang="hi"' : '') + '>' + esc(q[SIDX] || q[0]) + '</span> ' + (q[3] ? sessLink(q[3], q[4], 'Get The Answer') : '<span class="cap">(' + esc(TT('Not in the current notes')) + ')</span>') + (q[5] ? ' ' + sessLink(q[5][0], q[5][1], q[5][2]) : '') + '</li>';
           }).join('') + '</ol></div>';
       }).join('') + '</div></details>';
   }
   /* Sessional dates, November 2026: [day, paper code, paper, time, syllabus]. No time or syllabus was announced for the practical. */
   var STIME = '11am–12pm';
   var SSCHED = [[3, 'MPY26-C103', 'Psychology of Personality', STIME, 'Units 1, 2 and 5'], [3, '', 'Practical', '', ''], [4, 'MPY26-C101', 'Foundations of Psychology', STIME, 'Units 1, 2 and 3'], [17, 'MPY26-C102', 'Advanced Social Psychology', STIME, 'Units 1, 2 and 3'], [23, 'MPY26-C104', 'Research Methodology', STIME, 'Units 1, 2 and 3']];
+  /* Semester end exams, December 2026: theory dates from the class schedule, practicals from the department notice of 30 Nov 2026. [day, paper code, paper, time, syllabus] */
+  var ETIME = '11am–2pm';
+  var ESCHED = [[5, 'MPY26-C101', 'Foundations of Psychology', ETIME, ''], [14, 'MPY26-C102', 'Advanced Social Psychology', ETIME, ''], [18, 'MPY26-C103', 'Psychology of Personality', ETIME, ''], [22, 'MPY26-C104', 'Research Methodology', ETIME, ''], [24, 'MPY26-C151', 'Semester 1 practical', '10:30 am', ''], [25, 'MPY-C361', 'Semester 3 practical', '10:30 am', '']];
   var sessView = document.createElement('section');
   sessView.className = 'view'; sessView.id = 'sessionals'; sessView.hidden = true;
   var SESS = [['Semester 1', [['MPY26-C101', 'Foundations of Psychology'], ['MPY26-C102', 'Advanced Social Psychology'], ['MPY26-C103', 'Psychology of Personality'], ['MPY26-C104', 'Research Methodology']]],
@@ -15821,16 +15847,17 @@ th { background: var(--bg); }
     }).join('') + '</div>' +
     /* semester end exams: schedule and past papers, filled in as they arrive */
     '<div class="expane" data-pane="end" style="display:none;flex-direction:column;gap:24px">' +
-    '<div class="block"><h3>' + esc(TT('Semester end exam schedule')) + '</h3><div class="tbl"><table><thead><tr><th>' + esc(TT('Date')) + '</th><th>' + esc(TT('Paper')) + '</th><th>' + esc(TT('Time')) + '</th><th>' + esc(TT('Syllabus')) + '</th></tr></thead><tbody><tr><td colspan="4" class="cap">' + esc(TT('Dates will appear here once the semester end exam schedule is announced.')) + '</td></tr></tbody></table></div></div>' +
+    '<div class="block"><h3>' + esc(TT('Semester end exam schedule')) + '</h3><div class="tbl"><table><thead><tr><th>' + esc(TT('Date')) + '</th><th>' + esc(TT('Paper')) + '</th><th>' + esc(TT('Time')) + '</th><th>' + esc(TT('Syllabus')) + '</th></tr></thead><tbody>' + ESCHED.map(function (r) { return '<tr><td>' + esc(FT('{#} Dec {#}', [r[0], 2026])) + '</td><td><span class="mono cap">' + r[1] + '</span> ' + esc(TT(r[2])) + '</td><td>' + esc(TT(r[3])) + '</td><td>' + (r[4] ? esc(TT(r[4])) : '—') + '</td></tr>'; }).join('') + '<tr><td colspan="4" class="cap">' + esc(TT('Practicals are held in the Department of Psychology, Main Campus.')) + '</td></tr></tbody></table></div></div>' +
     SESS.map(function (s) {
       var full = '';
-      var cards = s[1].map(function (p) {
+      return '<div class="block"><h3>' + esc(FT('Semester {#}', [s[0].replace('Semester ', '')]) + ' · ' + TT('past semester end exam papers')) + '</h3><div class="papers">' + s[1].map(function (p) {
         var P = EPAPERS[p[0]];
-        if (!P) return '<div class="paper soon"><span class="code">' + p[0] + '</span><h3>' + esc(TT(p[1])) + '</h3><div class="badges"><span class="badge soon">' + esc(TT('Not added yet')) + '</span></div></div>';
-        full += sessPaper(p[0], p[1], P, 'ep-');
-        return '<a class="paper" href="#sessionals" data-sp="ep-' + p[0] + '" style="cursor:pointer;border:2px solid var(--good)"><span class="code">' + p[0] + '</span><h3>' + esc(TT(p[1])) + '</h3><div class="badges"><span class="badge ready">' + esc(TT(P.exam)) + '</span></div></a>';
-      }).join('');
-      return '<div class="block"><h3>' + esc(FT('Semester {#}', [s[0].replace('Semester ', '')]) + ' · ' + TT('past semester end exam papers')) + '</h3><div class="papers">' + cards + '</div></div>' + full;
+        if (P) {
+          full += sessPaper(p[0], p[1], P, 'ep-');
+          return '<a class="paper" href="#sessionals" data-sp="ep-' + p[0] + '" style="cursor:pointer;border:2px solid var(--good)"><span class="code">' + p[0] + '</span><h3>' + esc(TT(p[1])) + '</h3><div class="badges"><span class="badge ready">' + esc(TT(P.exam)) + '</span></div></a>';
+        }
+        return '<div class="paper soon"><span class="code">' + p[0] + '</span><h3>' + esc(TT(p[1])) + '</h3><div class="badges"><span class="badge soon">' + esc(TT('Not added yet')) + '</span></div></div>';
+      }).join('') + '</div></div>' + full;
     }).join('') + '</div>';
   /* exam type tabs: Sessional Exam / Semester End Exam */
   sessView.addEventListener('click', function (e) {
