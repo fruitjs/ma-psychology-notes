@@ -301,6 +301,20 @@ details > div { padding: 0 14px 14px; display: flex; flex-direction: column; gap
   .crumbs { font-size: 0.8rem; }
 }
 @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
+
+/* PDF download links */
+.pdfdl { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; margin: 2px 0 4px; }
+.pdfdl-l { flex-basis: 100%; font-size: 0.85rem; font-weight: 600; color: var(--muted); }
+.pdfdl-n { flex-basis: 100%; font-size: 0.82rem; color: var(--muted); }
+.pdfbtn { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 7px 14px 7px 8px; border: 1px solid var(--line); border-radius: 10px; background: var(--paper); color: var(--ink); text-decoration: none; line-height: 1.2; }
+.pdfbtn:hover { border-color: var(--c1); background: var(--c1-soft); }
+.pdfbtn:focus-visible { outline: 3px solid var(--c3); outline-offset: 2px; }
+.pdfbtn b { display: block; font-weight: 600; font-size: 0.92rem; }
+.pdfbtn small { display: block; font-size: 0.78rem; color: var(--muted); }
+.pdfic { flex: none; display: grid; place-items: center; width: 34px; height: 30px; border-radius: 6px; background: var(--c2); color: var(--on-c); font-size: 0.7rem; font-weight: 700; letter-spacing: 0.03em; }
+.pdfbtn[aria-busy="true"] { opacity: 0.7; cursor: progress; }
+@media (max-width: 600px) { .pdfbtn { flex: 1 1 100%; } }
+@media print { .pdfdl { display: none; } }
 </style>
 
 </head>
@@ -366,6 +380,7 @@ details > div { padding: 0 14px 14px; display: flex; flex-direction: column; gap
   <div class="eyebrow">MA Psychology · Semester 1</div>
   <h1>Advanced Social Psychology</h1>
   <p class="lede">Five units built around the classic studies examiners expect you to quote, with the researcher, the year and what was found.</p>
+  <div class="pdfdl" role="group" aria-label="Practice papers"><span class="pdfdl-l">Practice papers (70 marks, with answer keys)</span><a class="pdfbtn" href="pdfs/social-psychology/practice-paper-2.pdf" target="_blank" rel="noopener" data-pdf="Social Psychology - Practice Paper 2.pdf"><span class="pdfic" aria-hidden="true">PDF</span><span><b>Practice Paper 2</b><small>8 pages · 48 KB</small></span></a><a class="pdfbtn" href="pdfs/social-psychology/practice-paper-3.pdf" target="_blank" rel="noopener" data-pdf="Social Psychology - Practice Paper 3.pdf"><span class="pdfic" aria-hidden="true">PDF</span><span><b>Practice Paper 3</b><small>8 pages · 48 KB</small></span></a><span class="pdfdl-n">Each unit's notes and question bank are on that unit's page.</span></div>
   <div class="ucards"></div>
 </section>
 
@@ -10726,6 +10741,7 @@ th { background: var(--bg); }
   <div class="unit-head">
     <div class="eyebrow">Advanced Social Psychology · Unit I</div>
     <h1>Introduction and Prosocial Behaviour</h1>
+    <div class="pdfdl" role="group" aria-label="Unit I PDFs for further reference"><span class="pdfdl-l">Download for reference</span><a class="pdfbtn" href="pdfs/social-psychology/unit-1-notes.pdf" target="_blank" rel="noopener" data-pdf="Social Psychology Unit I - Notes.pdf"><span class="pdfic" aria-hidden="true">PDF</span><span><b>Detailed notes</b><small>13 pages · 59 KB</small></span></a><a class="pdfbtn" href="pdfs/social-psychology/unit-1-question-bank.pdf" target="_blank" rel="noopener" data-pdf="Social Psychology Unit I - Question Bank.pdf"><span class="pdfic" aria-hidden="true">PDF</span><span><b>Question bank with answers</b><small>11 pages · 49 KB</small></span></a></div>
     <div class="stabs" role="tablist" aria-label="Sections of Unit I"></div>
   </div>
 
@@ -11025,6 +11041,7 @@ th { background: var(--bg); }
   <div class="unit-head">
     <div class="eyebrow">Advanced Social Psychology · Unit II</div>
     <h1>Social Cognition and Social Perception</h1>
+    <div class="pdfdl" role="group" aria-label="Unit II PDFs for further reference"><span class="pdfdl-l">Download for reference</span><a class="pdfbtn" href="pdfs/social-psychology/unit-2-notes.pdf" target="_blank" rel="noopener" data-pdf="Social Psychology Unit II - Notes.pdf"><span class="pdfic" aria-hidden="true">PDF</span><span><b>Detailed notes</b><small>12 pages · 56 KB</small></span></a><a class="pdfbtn" href="pdfs/social-psychology/unit-2-question-bank.pdf" target="_blank" rel="noopener" data-pdf="Social Psychology Unit II - Question Bank.pdf"><span class="pdfic" aria-hidden="true">PDF</span><span><b>Question bank with answers</b><small>8 pages · 47 KB</small></span></a></div>
     <div class="stabs" role="tablist" aria-label="Sections of Unit II"></div>
   </div>
 
@@ -11276,6 +11293,7 @@ th { background: var(--bg); }
   <div class="unit-head">
     <div class="eyebrow">Advanced Social Psychology · Unit III</div>
     <h1>The Self, Cognitive Dissonance and Aggression</h1>
+    <div class="pdfdl" role="group" aria-label="Unit III PDFs for further reference"><span class="pdfdl-l">Download for reference</span><a class="pdfbtn" href="pdfs/social-psychology/unit-3-notes.pdf" target="_blank" rel="noopener" data-pdf="Social Psychology Unit III - Notes.pdf"><span class="pdfic" aria-hidden="true">PDF</span><span><b>Detailed notes</b><small>21 pages · 81 KB</small></span></a><a class="pdfbtn" href="pdfs/social-psychology/unit-3-question-bank.pdf" target="_blank" rel="noopener" data-pdf="Social Psychology Unit III - Question Bank.pdf"><span class="pdfic" aria-hidden="true">PDF</span><span><b>Question bank with answers</b><small>11 pages · 57 KB</small></span></a></div>
     <div class="stabs" role="tablist" aria-label="Sections of Unit III"></div>
   </div>
 
@@ -11656,6 +11674,7 @@ th { background: var(--bg); }
   <div class="unit-head">
     <div class="eyebrow">Advanced Social Psychology · Unit IV</div>
     <h1>Attitudes and Prejudice</h1>
+    <div class="pdfdl" role="group" aria-label="Unit IV PDFs for further reference"><span class="pdfdl-l">Download for reference</span><a class="pdfbtn" href="pdfs/social-psychology/unit-4-notes.pdf" target="_blank" rel="noopener" data-pdf="Social Psychology Unit IV - Notes.pdf"><span class="pdfic" aria-hidden="true">PDF</span><span><b>Detailed notes</b><small>9 pages · 53 KB</small></span></a><a class="pdfbtn" href="pdfs/social-psychology/unit-4-question-bank.pdf" target="_blank" rel="noopener" data-pdf="Social Psychology Unit IV - Question Bank.pdf"><span class="pdfic" aria-hidden="true">PDF</span><span><b>Question bank with answers</b><small>7 pages · 46 KB</small></span></a></div>
     <div class="stabs" role="tablist" aria-label="Sections of Unit IV"></div>
   </div>
 
@@ -11856,6 +11875,7 @@ th { background: var(--bg); }
   <div class="unit-head">
     <div class="eyebrow">Advanced Social Psychology · Unit V</div>
     <h1>Social Influence and Group Processes</h1>
+    <div class="pdfdl" role="group" aria-label="Unit V PDFs for further reference"><span class="pdfdl-l">Download for reference</span><a class="pdfbtn" href="pdfs/social-psychology/unit-5-notes.pdf" target="_blank" rel="noopener" data-pdf="Social Psychology Unit V - Notes.pdf"><span class="pdfic" aria-hidden="true">PDF</span><span><b>Detailed notes</b><small>12 pages · 55 KB</small></span></a><a class="pdfbtn" href="pdfs/social-psychology/unit-5-question-bank.pdf" target="_blank" rel="noopener" data-pdf="Social Psychology Unit V - Question Bank.pdf"><span class="pdfic" aria-hidden="true">PDF</span><span><b>Question bank with answers</b><small>15 pages · 61 KB</small></span></a></div>
     <div class="stabs" role="tablist" aria-label="Sections of Unit V"></div>
   </div>
 
@@ -16338,6 +16358,32 @@ th { background: var(--bg); }
   if (!start) { try { start = localStorage.getItem('tp-last') || ''; } catch (e) {} }
   show(start, false);
 })();
+</script>
+
+<script>
+{
+  let dl = null;
+  try { if (window.claude && claude.use) claude.use('downloads').then(d => { dl = d; }, () => {}); } catch (e) {}
+  document.addEventListener('click', async e => {
+    const a = e.target.closest && e.target.closest('a[data-pdf]');
+    if (!a || !dl) return; /* outside Claude (e.g. GitHub Pages) the link opens the PDF normally */
+    e.preventDefault();
+    if (a.getAttribute('aria-busy') === 'true') return;
+    const sm = a.querySelector('small'), old = sm.textContent;
+    a.setAttribute('aria-busy', 'true'); sm.textContent = 'Preparing…';
+    try {
+      const r = await fetch(a.getAttribute('href'));
+      if (!r.ok) throw { code: 'fetch' };
+      await dl.save({ filename: a.dataset.pdf, data: await r.blob() });
+      sm.textContent = 'Saved';
+    } catch (err) {
+      const c = err && err.code;
+      sm.textContent = c === 'declined' ? 'Cancelled' : c === 'rate_limited' ? 'Try again in a moment' : c === 'host_unavailable' ? 'Open in a browser to save' : 'Could not save';
+    }
+    a.removeAttribute('aria-busy');
+    setTimeout(() => { sm.textContent = old; }, 2500);
+  });
+}
 </script>
 
 </body>
