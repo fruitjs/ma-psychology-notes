@@ -8462,14 +8462,19 @@ body { top: 0 !important; position: static !important; }
       <li><b>Photos:</b> portraits are free-licence images from Wikimedia Commons, credited in the project's CREDITS file.</li>
     </ul>
   </div>
+  <div class="block setrow" id="aboutcontact">
+    <h3>Contact me</h3>
+    <p>Report a mistake, request a topic, share an idea, ask a question or connect with me. You will need to sign in with a Google account.</p>
+    <div><a class="setlink" href="https://docs.google.com/forms/d/e/1FAIpQLScNpv-LEl3a_Xiwnxcg0ZdaU0VWPQ4RYKocYq8J7QYfDe0KgQ/viewform" target="_blank" rel="noopener">Open the form</a></div>
+  </div>
   <div class="block">
     <h3>Source and feedback</h3>
     <p>The full source is on GitHub: <a href="https://github.com/fruitjs/ma-psychology-notes" target="_blank" rel="noopener">github.com/fruitjs/ma-psychology-notes</a>. If you spot an error or want a topic added, please open an issue there.</p>
   </div>
 </section>
-<section class="view" id="contactview" data-label="Contact us" hidden>
+<section class="view" id="contactview" data-label="Contact me" hidden>
   <div class="eyebrow">Get in touch</div>
-  <h1>Contact us</h1>
+  <h1>Contact me</h1>
   <div class="block setrow">
     <p>Report a mistake, request a topic, share an idea, ask a question or connect with me. You will need to sign in with a Google account.</p>
     <div><a class="setlink" href="https://docs.google.com/forms/d/e/1FAIpQLScNpv-LEl3a_Xiwnxcg0ZdaU0VWPQ4RYKocYq8J7QYfDe0KgQ/viewform" target="_blank" rel="noopener">Open the form</a></div>
@@ -15977,7 +15982,7 @@ th { background: var(--bg); }
     vineet: '<path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>',
     contact: '<path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>'
   };
-  [['home', 'Semesters'], ['psychologists', 'Famous Psychologists'], ['revise', 'Revise'], ['quiz', 'Quiz'], ['sessionals', 'Exam'], ['vineet', 'Vineet Kumar'], ['contact', 'Contact us']].forEach(function (t) {
+  [['home', 'Semesters'], ['psychologists', 'Famous Psychologists'], ['revise', 'Revise'], ['quiz', 'Quiz'], ['sessionals', 'Exam'], ['vineet', 'Vineet Kumar'], ['contact', 'Contact me']].forEach(function (t) {
     var b = document.createElement('button');
     b.type = 'button'; b.setAttribute('role', 'tab'); b.dataset.go = t[0]; b.textContent = t[1];
     b.insertAdjacentHTML('beforeend', '<svg class="menuicon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">' + MENUICON[t[0]] + '</svg>');
@@ -16165,7 +16170,7 @@ th { background: var(--bg); }
       subtabs.innerHTML = ''; utabs.innerHTML = ''; utabs.hidden = true;
       var h = crumb('MSc Psychology', 'home');
       if (kind === 'about') { aboutView.hidden = false; h += crumb('Vineet Kumar'); }
-      else if (kind === 'contact') { contactView.hidden = false; h += crumb('Contact us'); }
+      else if (kind === 'contact') { contactView.hidden = false; h += crumb('Contact me'); }
       else if (kind === 'sessionals') { sessView.hidden = false; h += crumb('Exam'); }
       else if (kind === 'quiz') { quizView.hidden = false; renderQuiz(); h += crumb('Quiz'); }
       else if (kind === 'revise') { reviseView.hidden = false; initRevise(); h += crumb('Revise'); }
