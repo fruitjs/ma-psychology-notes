@@ -1,6 +1,6 @@
-# MA Psychology Study Guides
+# MSc Psychology Study Guides
 
-Free, visual revision guides for an **MA Psychology** programme, organised by semester and paper. They are written for students who are new to psychology and want to understand each topic quickly before a unit test.
+Free, visual revision guides for an **MSc Psychology** programme, organised by semester and paper. They are written for students who are new to psychology and want to understand each topic quickly before a unit test.
 
 **Open it online:** https://fruitjs.github.io/ma-psychology-notes/
 
@@ -135,7 +135,7 @@ Every paper in Semesters 2 and 4 and the Semester 1 practical is listed with its
 
 ## How to use it
 
-- The **breadcrumb** (`MA Psychology › Semester › Paper › Unit › Topic`) shows where you are; click any part to step back.
+- The **breadcrumb** (`MSc Psychology › Semester › Paper › Unit › Topic`) shows where you are; click any part to step back.
 - **Tabs** at the top switch between semesters, papers and units.
 - **Section tabs** inside each unit open the overview, each topic and the self-test.
 - Each section ends with **Next / Previous** buttons.
