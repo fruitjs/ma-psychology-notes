@@ -20,6 +20,17 @@
 })();
 </script>
 <script data-goatcounter="https://ma-psychology-notes.goatcounter.com/count" data-goatcounter-settings='{"no_onload": true}' async src="//gc.zgo.at/count.js"></script>
+<script>
+/* Google Analytics (GA4): GitHub Pages only. Skipped on localhost and inside the claude.ai viewer, whose security policy blocks it. Views are sent from countView(). */
+window.dataLayer = window.dataLayer || []; function gtag() { dataLayer.push(arguments); }
+(function () {
+  var h = location.hostname;
+  if (h === "localhost" || h === "127.0.0.1" || window.top !== window.self) return;
+  var s = document.createElement("script"); s.async = true; s.src = "https://www.googletagmanager.com/gtag/js?id=G-YBLR56W414"; document.head.appendChild(s);
+  gtag("js", new Date()); gtag("config", "G-YBLR56W414", { send_page_view: false });
+  window.TP_GA = true;
+})();
+</script>
 <style>
 /* Layout: sticky breadcrumb + unit tab bar; each unit has a row of section tabs (overview, one per theorist, compare, test); one reading column below */
 :root {
@@ -14725,7 +14736,7 @@ th { background: var(--bg); }
 </section>
 
 </div></main>
-<div class="gutter"><div class="inner"><p class="sitefoot">Found a mistake or want a topic added? <a href="#contact" data-go="contact">Get in touch</a>. Want to contribute? <a href="https://github.com/fruitjs/ma-psychology-notes/issues/new" target="_blank" rel="noopener">Send a request on GitHub</a>. Notes were written with AI help, so check important facts against your textbook. Other languages use automatic translation and can be imperfect: switch to English for the exact wording.</p></div></div>
+<div class="gutter"><div class="inner"><p class="sitefoot">Found a mistake or want a topic added? <a href="#contact" data-go="contact">Get in touch</a>. Want to contribute? <a href="https://github.com/fruitjs/ma-psychology-notes/issues/new" target="_blank" rel="noopener">Send a request on GitHub</a>. Notes were written with AI help, so check important facts against your textbook. Other languages use automatic translation and can be imperfect: switch to English for the exact wording.</p><p class="sitefoot">This site uses Google Analytics, which stores cookies in your browser, to count visits.</p></div></div>
 
 <script>
 /* Hand-written translations: a dictionary of English segment -> translation, applied to the page before the app builds its tabs.
@@ -16238,6 +16249,8 @@ th { background: var(--bg); }
   function countView(token) {
     if (token === lastCounted) return;
     lastCounted = token;
+    if (window.TP_GA) { var tl = (Array.prototype.map.call(crumbs.children, function (c) { return c.textContent.trim(); }).filter(Boolean).slice(1).join(' > ')) || document.title;
+      gtag('event', 'page_view', { page_title: tl, page_location: location.origin + location.pathname.replace(/\/$/, '') + '/' + token }); }
     var names = Array.prototype.map.call(crumbs.children, function (c) { return c.textContent.trim(); }).filter(Boolean);
     var title = names.slice(1).join(' > ') || names[0] || document.title, tries = 0;
     (function send() {
