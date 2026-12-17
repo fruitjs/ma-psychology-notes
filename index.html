@@ -10566,7 +10566,7 @@ s:[[`Self and Identity in Modern Psychology and Indian Thought (1998)`,`Paranjpe
 /* word help: dotted underline on uncommon words, meaning in a floating box */
 .gl { text-decoration: underline dotted; text-decoration-color: var(--muted); text-decoration-thickness: 1.5px; text-underline-offset: 3px; cursor: help; }
 .gl:hover, .gl[aria-describedby] { text-decoration-color: var(--campus-green); }
-#gltip { position: fixed; z-index: 60; box-sizing: border-box; max-width: min(320px, calc(100vw - 16px)); padding: 8px 11px; border-radius: 8px; background: var(--ink); color: var(--bg); font-family: var(--body); font-size: 0.88rem; line-height: 1.4; box-shadow: 0 4px 14px rgba(0,0,0,.25); pointer-events: none; }
+#gltip { position: absolute; z-index: 60; box-sizing: border-box; max-width: min(320px, calc(100vw - 16px)); padding: 8px 11px; border-radius: 8px; background: var(--ink); color: var(--bg); font-family: var(--body); font-size: 0.88rem; line-height: 1.4; box-shadow: 0 4px 14px rgba(0,0,0,.25); pointer-events: none; }
 #gltip b { display: block; margin-bottom: 2px; font-family: var(--display); font-weight: 700; text-transform: capitalize; }
 @media print { .gl { text-decoration: none; } #gltip { display: none !important; } }
 .setstats { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; }
@@ -16393,8 +16393,14 @@ th { background: var(--bg); }
       if (el === glCur && glPinned) glHide(); else { glShow(el); glPinned = true; }
     });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && glCur) glHide(); });
-    window.addEventListener('scroll', function () { if (glCur) glHide(); }, { passive: true });
-    window.addEventListener('resize', function () { if (glCur) glHide(); });
+    /* the meaning is placed on the page, not the screen, so it stays on its word when the page is zoomed or
+       panned; it is re-placed to stay inside the part of the page that is on screen */
+    window.addEventListener('scroll', function () { if (glCur) glPlace(); }, { passive: true });
+    window.addEventListener('resize', function () { if (glCur) glPlace(); });
+    if (window.visualViewport) {
+      window.visualViewport.addEventListener('scroll', function () { if (glCur) glPlace(); });
+      window.visualViewport.addEventListener('resize', function () { if (glCur) glPlace(); });
+    }
     return GL;
   }
   function glShow(el) {
@@ -16404,9 +16410,20 @@ th { background: var(--bg); }
     glTip.lastChild.textContent = window.GLOSS[el.dataset.k] || '';
     glTip.hidden = false;
     el.setAttribute('aria-describedby', 'gltip');
-    var r = el.getBoundingClientRect(), w = glTip.offsetWidth, h = glTip.offsetHeight, vw = document.documentElement.clientWidth;
-    var left = Math.max(8, Math.min(r.left + r.width / 2 - w / 2, vw - w - 8)), top = r.top - h - 8;
-    if (top < 8) top = r.bottom + 8;
+    glPlace();
+  }
+  function glPlace() {
+    if (!glCur || !glCur.isConnected) { glHide(); return; }
+    /* page coordinates: the word's box plus how far the page is scrolled */
+    var r = glCur.getBoundingClientRect(), sx = window.scrollX, sy = window.scrollY;
+    var vv = window.visualViewport, de = document.documentElement;
+    var vl = vv ? vv.pageLeft : sx, vt = vv ? vv.pageTop : sy;
+    var vw = vv ? vv.width : de.clientWidth;
+    glTip.style.maxWidth = Math.max(120, Math.min(320, vw - 16)) + 'px';
+    var w = glTip.offsetWidth, h = glTip.offsetHeight;
+    var wl = r.left + sx, wt = r.top + sy, wb = r.bottom + sy;
+    var left = Math.max(vl + 8, Math.min(wl + r.width / 2 - w / 2, vl + vw - w - 8)), top = wt - h - 8;
+    if (top < vt + 8) top = wb + 8;
     glTip.style.left = left + 'px'; glTip.style.top = top + 'px';
   }
   function glHide() {
