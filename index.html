@@ -217,6 +217,12 @@ a { color: inherit; }
 .panel h2 { color: var(--tc, var(--ink)); }
 .oneliner { font-size: 1.12rem; font-style: italic; border-left: 4px solid var(--tc); color: var(--tc); padding: 4px 0 4px 14px; max-width: 68ch; }
 .oneliner span { color: var(--ink); }
+.oneliner.def { font-style: normal; color: var(--ink); }
+.oneliner.def span:not(.k) { font-weight: 700; }
+.oneliner.def .k { font-family: var(--mono); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; display: block; color: var(--tc); }
+.persdef { max-width: 68ch; margin: 10px 0 0; padding: 10px 14px; border-radius: 8px; background: color-mix(in srgb, var(--tc) 8%, transparent); border: 1px solid color-mix(in srgb, var(--tc) 28%, transparent); }
+.persdef .k { display: block; font-family: var(--mono); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--tc); margin-bottom: 3px; }
+.persdef p { margin: 0; }
 
 .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
 .grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
@@ -690,7 +696,8 @@ details > div { padding: 0 14px 14px; display: flex; flex-direction: column; gap
         </dl>
       </div>
     </div>
-    <p class="oneliner">"Your <span>body build</span> tells us about your <span>temperament</span>."</p>
+    <p class="oneliner def"><span class="k">In one line</span>Sheldon's constitutional theory says a person's <span>body type (somatotype)</span>, rated on endomorphy, mesomorphy and ectomorphy, goes with a matching <span>temperament</span>: viscerotonia, somatotonia or cerebrotonia.</p>
+    <div class="persdef"><span class="k">Definition of personality</span><p>Sheldon saw personality as the dynamic organisation of a person's thinking, feeling, will, bodily functions and body build (the cognitive, affective, conative, physiological and morphological sides of the person). Because body build is part of personality, he believed the body reveals the temperament.</p></div>
 
     <div class="block">
       <h3>The three somatotypes and their temperaments</h3>
@@ -779,7 +786,8 @@ details > div { padding: 0 14px 14px; display: flex; flex-direction: column; gap
         </dl>
       </div>
     </div>
-    <p class="oneliner">"Body type is linked to <span>temperament</span>, and in extreme cases to <span>type of mental illness</span>."</p>
+    <p class="oneliner def"><span class="k">In one line</span>Kretschmer's constitutional typology links body types (<span>pyknic, athletic, asthenic</span> and dysplastic) to temperament, and in extreme cases to <span>mental illness</span>: pyknic with manic-depressive illness, asthenic and athletic with schizophrenia.</p>
+    <div class="persdef"><span class="k">Definition of personality</span><p>Kretschmer saw personality and temperament as growing out of a person's inborn bodily constitution. Normal temperaments (cyclothymic and schizothymic) are milder forms of the same tendencies that appear in severe mental illness.</p></div>
 
     <div class="block">
       <h3>Kretschmer's four body types</h3>
@@ -955,7 +963,8 @@ details > div { padding: 0 14px 14px; display: flex; flex-direction: column; gap
         </dl>
       </div>
     </div>
-    <p class="oneliner">"The mind is like an iceberg: <span>most of it is hidden</span> beneath the surface."</p>
+    <p class="oneliner def"><span class="k">In one line</span>Freud's psychoanalytic theory says behaviour is driven mainly by <span>unconscious</span> sexual and aggressive drives, shaped by conflict between the <span>id, ego and superego</span> and by <span>early childhood</span> (psychosexual) experience.</p>
+    <div class="persdef"><span class="k">Definition of personality</span><p>For Freud, personality is the result of the constant interaction of the id, ego and superego, with the ego balancing instinctual wishes, moral rules and reality. Its basic shape is fixed in the first five or six years of life.</p></div>
 
     <div class="block">
       <h3>Levels of mental life (topographic model)</h3>
@@ -1054,7 +1063,8 @@ details > div { padding: 0 14px 14px; display: flex; flex-direction: column; gap
         </dl>
       </div>
     </div>
-    <p class="oneliner">"Beneath your personal memories lies <span>a collective unconscious</span> shared by all humanity."</p>
+    <p class="oneliner def"><span class="k">In one line</span>Jung's analytical psychology divides the psyche into the <span>ego</span>, the <span>personal unconscious</span> (complexes) and the <span>collective unconscious</span> (inherited archetypes), and sees the aim of life as <span>individuation</span>: becoming a balanced, whole self.</p>
+    <div class="persdef"><span class="k">Definition of personality</span><p>Jung called the whole personality the <b>psyche</b>: all thoughts, feelings and behaviour, conscious and unconscious. He saw personality development as the lifelong realisation of a person's own inborn uniqueness, through individuation.</p></div>
 
     <div class="block">
       <h3>Levels of the psyche</h3>
@@ -1140,7 +1150,8 @@ details > div { padding: 0 14px 14px; display: flex; flex-direction: column; gap
         </dl>
       </div>
     </div>
-    <p class="oneliner">"To be human means <span>to feel inferior</span>, and to <span>strive</span> to overcome it."</p>
+    <p class="oneliner def"><span class="k">In one line</span>Adler's individual psychology says <span>feelings of inferiority</span> push every person to <span>strive for superiority or success</span>, and each does so through a unique <span>style of life</span> guided by social interest.</p>
+    <div class="persdef"><span class="k">Definition of personality</span><p>For Adler, personality is a person's unique, unified <b>style of life</b>: an indivisible whole, directed towards a final goal and shown in how they deal with work, friendship and love.</p></div>
 
     <div class="block">
       <h3>Inferiority → compensation → striving</h3>
@@ -1222,7 +1233,8 @@ details > div { padding: 0 14px 14px; display: flex; flex-direction: column; gap
         </dl>
       </div>
     </div>
-    <p class="oneliner">"Neurosis comes from <span>disturbed relationships</span> and <span>culture</span>, not from biology."</p>
+    <p class="oneliner def"><span class="k">In one line</span>Horney's psychoanalytic social theory says <span>basic anxiety</span>, caused by a childhood without warmth and security, makes people move <span>towards, against or away from</span> others; neurosis comes from <span>disturbed relationships and culture</span>, not biology.</p>
+    <div class="persdef"><span class="k">Definition of personality</span><p>Horney saw personality as shaped mainly by social and cultural conditions, above all childhood relationships. A healthy personality uses all three ways of relating flexibly; a neurotic personality is stuck rigidly in one.</p></div>
 
     <div class="block">
       <h3>Basic hostility → basic anxiety</h3>
@@ -1371,7 +1383,8 @@ details > div { padding: 0 14px 14px; display: flex; flex-direction: column; gap
         </dl>
       </div>
     </div>
-    <p class="oneliner">"Personality develops through <span>eight crises</span>, from birth to old age."</p>
+    <p class="oneliner def"><span class="k">In one line</span>Erikson's psychosocial theory says personality develops across the <span>whole lifespan</span> in <span>eight stages</span>; each stage has a crisis between two opposites (such as trust vs mistrust), and resolving it gives a strength (such as hope).</p>
+    <div class="persdef"><span class="k">Definition of personality</span><p>For Erikson, personality is the product of the ego's growth through the interaction of biology, psychology and society, unfolding in a fixed order (the epigenetic principle). Its core is a sense of <b>ego identity</b>.</p></div>
 
     <div class="block">
       <h3>Key ideas</h3>
@@ -1449,7 +1462,8 @@ details > div { padding: 0 14px 14px; display: flex; flex-direction: column; gap
         </dl>
       </div>
     </div>
-    <p class="oneliner">"Behaviour comes from the meeting of <span>inner needs</span> and <span>outside press</span>."</p>
+    <p class="oneliner def"><span class="k">In one line</span>Murray's personology explains behaviour as the interaction of a person's <span>needs</span> (inner forces such as achievement or affiliation) with <span>press</span> (forces in the environment); a pattern of need and press is called a <span>thema</span>.</p>
+    <div class="persdef"><span class="k">Definition of personality</span><p>Murray saw personality as the brain-based governing organ of the person, which organises needs and behaviour. It is a continuing process that develops from birth to death, not a fixed structure.</p></div>
 
     <div class="block">
       <h3>Personology and Murray's view of personality</h3>
@@ -1542,7 +1556,8 @@ details > div { padding: 0 14px 14px; display: flex; flex-direction: column; gap
         </dl>
       </div>
     </div>
-    <p class="oneliner">"We are <span>free to choose</span>, and anxiety is the price of that freedom."</p>
+    <p class="oneliner def"><span class="k">In one line</span>May's existential psychology says humans are <span>free to choose</span> and responsible for their choices; <span>normal anxiety</span> is the price of that freedom, and a healthy person faces it with <span>courage</span>.</p>
+    <div class="persdef"><span class="k">Definition of personality</span><p>May did not see personality as a set of traits. For him it is a person's <b>being-in-the-world</b> (Dasein): a self that is aware of itself, makes choices and becomes who it is through those choices.</p></div>
 
     <div class="block">
       <h3>Background: existentialism</h3>
@@ -1704,7 +1719,8 @@ details > div { padding: 0 14px 14px; display: flex; flex-direction: column; gap
         </dl>
       </div>
     </div>
-    <p class="oneliner">"Every person is <span>unique</span>, and psychology should study the <span>individual</span>."</p>
+    <p class="oneliner def"><span class="k">In one line</span>Allport's psychology of the individual says each person is <span>unique</span> and is best described by <span>personal dispositions</span> (cardinal, central and secondary), held together by the <span>proprium</span>, with adult motives becoming <span>functionally autonomous</span>.</p>
+    <div class="persdef"><span class="k">Definition of personality</span><p>"Personality is the <b>dynamic organization</b> within the individual of those <b>psychophysical systems</b> that determine his <b>unique adjustments</b> to his environment." (Allport, 1937)</p></div>
 
     <div class="block">
       <h3>Personal dispositions: three levels</h3>
@@ -1790,7 +1806,8 @@ details > div { padding: 0 14px 14px; display: flex; flex-direction: column; gap
         </dl>
       </div>
     </div>
-    <p class="oneliner">"Personality comes down to <span>three biological dimensions</span>: P, E and N."</p>
+    <p class="oneliner def"><span class="k">In one line</span>Eysenck's biologically based factor theory describes personality with <span>three superfactors</span>, Extraversion, Neuroticism and Psychoticism, found by <span>factor analysis</span> and rooted in <span>inherited biology</span>.</p>
+    <div class="persdef"><span class="k">Definition of personality</span><p>"The more or less <b>stable and enduring organization</b> of a person's character, temperament, intellect and physique, which determines his unique adjustment to the environment." (Eysenck)</p></div>
 
     <div class="block">
       <h3>Hierarchy of behaviour organisation</h3>
@@ -1901,7 +1918,8 @@ details > div { padding: 0 14px 14px; display: flex; flex-direction: column; gap
         </dl>
       </div>
     </div>
-    <p class="oneliner">"Use <span>factor analysis</span> to find the <span>source traits</span> hidden beneath behaviour."</p>
+    <p class="oneliner def"><span class="k">In one line</span>Cattell's trait theory uses <span>factor analysis</span> of life records, questionnaires and tests to find <span>16 source traits</span> that lie beneath visible surface traits, measured by the <span>16PF</span>.</p>
+    <div class="persdef"><span class="k">Definition of personality</span><p>"Personality is that which permits a <b>prediction</b> of what a person will do in a given situation." (Cattell, 1950)</p></div>
 
     <div class="block">
       <h3>Three kinds of data</h3>
@@ -1988,7 +2006,8 @@ details > div { padding: 0 14px 14px; display: flex; flex-direction: column; gap
         </dl>
       </div>
     </div>
-    <p class="oneliner">"Five broad factors describe <span>personality everywhere</span> in the world."</p>
+    <p class="oneliner def"><span class="k">In one line</span>The Five-Factor Model says personality is described by five broad, largely <span>inherited</span> and <span>universal</span> trait dimensions: <span>Openness, Conscientiousness, Extraversion, Agreeableness and Neuroticism</span> (OCEAN).</p>
+    <div class="persdef"><span class="k">Definition of personality</span><p>In McCrae and Costa's Five-Factor Theory, personality is a system in which <b>basic tendencies</b> (the five biologically based traits) interact with the environment to produce <b>characteristic adaptations</b> such as habits, attitudes and the self-concept.</p></div>
 
     <div class="block">
       <h3>The Big Five: OCEAN</h3>
@@ -2191,7 +2210,8 @@ details > div { padding: 0 14px 14px; display: flex; flex-direction: column; gap
     </div>
   </div>
 
-  <p class="oneliner">"Behaviour depends on <span>what you expect to happen</span> and <span>how much you value it</span>."</p>
+  <p class="oneliner def"><span class="k">In one line</span>Rotter's social learning theory predicts behaviour from <span>expectancy</span> (how likely a reward is) and <span>reinforcement value</span> (how much it is wanted) in a given <span>psychological situation</span>: BP = f(E &amp; RV).</p>
+    <div class="persdef"><span class="k">Definition of personality</span><p>Rotter saw personality as a person's relatively stable, <b>learned</b> ways of responding, built through interaction with their meaningful environment and open to change with new experience.</p></div>
 
   <div class="block">
     <h3>Five basic assumptions</h3>
@@ -2317,7 +2337,8 @@ details > div { padding: 0 14px 14px; display: flex; flex-direction: column; gap
     </div>
   </div>
 
-  <p class="oneliner">"Ask not only <span>what kind of person</span> someone is, but <span>in which situations</span> they behave that way."</p>
+  <p class="oneliner def"><span class="k">In one line</span>Mischel's cognitive-affective personality system (CAPS) says behaviour depends on the <span>person and the situation together</span>: people show stable <span>if…then</span> patterns, consistent within a situation but different across situations.</p>
+    <div class="persdef"><span class="k">Definition of personality</span><p>Mischel saw personality as a person's distinctive patterns of behaviour, thought and feeling in response to situations, organised by <b>cognitive-affective units</b> (encodings, expectancies, values, goals and competencies) rather than fixed traits.</p></div>
 
   <div class="block">
     <h3>Background: the consistency paradox</h3>
@@ -2445,7 +2466,8 @@ details > div { padding: 0 14px 14px; display: flex; flex-direction: column; gap
     </div>
   </div>
 
-  <p class="oneliner">"Every person is <span>a scientist</span> who builds theories about the world and tests them."</p>
+  <p class="oneliner def"><span class="k">In one line</span>Kelly's personal construct theory says each person, like <span>a scientist</span>, interprets and predicts events using two-ended <span>personal constructs</span> (such as kind–cruel) and changes them when predictions fail.</p>
+    <div class="persdef"><span class="k">Definition of personality</span><p>For Kelly, personality is a person's <b>system of personal constructs</b>. His fundamental postulate: "A person's processes are psychologically channelized by the ways in which he anticipates events." (Kelly, 1955)</p></div>
 
   <div class="block">
     <h3>Kelly's philosophical position</h3>
