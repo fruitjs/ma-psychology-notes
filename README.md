@@ -118,11 +118,186 @@ Everything is in one self-contained file, [`index.html`](index.html). You can al
 
 A second tab beside Semesters lists 95 researchers, theorists and scientists named in the guides. Each has a short profile (life, core ideas, key studies, recognition, criticism, legacy), a portrait where a free-licence photo exists, a plain-language explanation of the core ideas and the key study, a diagram or chart for most people (hierarchies, flow charts, result bar charts, curves), and links to the units where the person appears, labelled by semester, paper and unit. The list can be searched, sorted (name, birth year, field), and filtered by field, paper or first letter of the surname.
 
-Other tools: a **search box** at the top that searches every paper, unit and profile; **Revise**, which turns all 420 self-test questions into flashcards (known cards are remembered in the browser); a **Quiz** tab (photo, concept, chronology and syllabus-fact questions, with attempts, success ratio and a progress line chart saved in the browser); a **Mark unit as done** checklist with progress bars; **Print or save as PDF** for any unit; and a **Timeline** and **Compare two theorists** view inside Famous Psychologists. Progress is stored only in the visitor's browser.
+Other tools: a **search box** at the top that searches every paper, unit and profile; **Revise**, which turns all 1,178 self-test questions into flashcards (known cards are remembered in the browser); a **Quiz** tab (photo, concept, chronology and syllabus-fact questions, with attempts, success ratio and a progress line chart saved in the browser); a **Mark unit as done** checklist with progress bars; **Print or save as PDF** for any unit; and a **Timeline** and **Compare two theorists** view inside Famous Psychologists. Progress is stored only in the visitor's browser.
 
-### Semesters 2 and 4 (placeholders)
+### Semester 2 (all eight papers ready)
 
-Every paper in Semesters 2 and 4 and the Semester 1 practical is listed with its code and unit headings and marked **Coming soon**.
+**Cognitive Psychology (MPY26-C201)**
+
+| Unit | Topics |
+|---|---|
+| I | Introduction to Cognitive Psychology |
+| II | Attention and Perception |
+| III | Thinking and Problem Solving |
+| IV | Creativity and Decision Making |
+| V | Intelligence |
+
+**Advanced Statistical Techniques (MPY26-C202)**
+
+| Unit | Topics |
+|---|---|
+| I | Introduction, Data and Central Tendency |
+| II | Variability and the Normal Probability Curve |
+| III | Parametric Statistics: t-test, ANOVA, Post-hoc and ANCOVA |
+| IV | Non-Parametric Statistics |
+| V | Correlation Methods |
+
+**Psychological Testing & Assessment (MPY26-E203)**
+
+| Unit | Topics |
+|---|---|
+| I | Introduction to Testing and Assessment |
+| II | Assumptions, Good Tests and Computer-Based Testing |
+| III | Test Construction and Standardisation |
+| IV | Attitude Scales |
+| V | Areas of Testing |
+
+**Counselling & Psychotherapy (MPY26-E204)**
+
+| Unit | Topics |
+|---|---|
+| I | Introduction and Basic Counselling Skills |
+| II | Psychodynamic, Humanistic and Existential Approaches |
+| III | Cognitive-Behavioural Approaches |
+| IV | Recent Approaches: DBT, ACT and Mindfulness |
+| V | Specific Therapies, Ethics and Digital Practice |
+
+**Developmental Psychology (MPY26-E205)**
+
+| Unit | Topics |
+|---|---|
+| I | Introduction to Human Development |
+| II | Prenatal and Motor Development |
+| III | Cognitive and Language Development |
+| IV | Social and Emotional Development |
+| V | Moral Development and Aggression |
+
+**School Psychology (MPY26-E206)**
+
+| Unit | Topics |
+|---|---|
+| I | Introduction to School Psychology |
+| II | Psychological Issues in Schools |
+| III | Assessment in Schools |
+| IV | Management of Psychological Issues |
+| V | Parenting, Values and Ethics |
+
+**Biological Basis of Behaviour (MPY26-E207)**
+
+| Unit | Topics |
+|---|---|
+| I | Introduction to Biopsychology |
+| II | Biopsychology of Sensation and Perception |
+| III | Neurons and Neural Communication |
+| IV | Nervous System and Endocrine System |
+| V | Biological Basis of Learning, Sleep and Emotion |
+
+**Practical (Semester 2) (MPY26-C251)**
+
+| Part | Topics |
+|---|---|
+| A | Experiments: Attention, Perception, Memory and Forgetting |
+| B | Creativity, Decisions, Intelligence, Achievement and Aptitude |
+| C | Personality, Projective Tests, Family and Transactional Analysis |
+
+### Semester 4 (all ten papers ready)
+
+**Positive Psychology (MPY26-C401)**
+
+| Unit | Topics |
+|---|---|
+| I | Positive Perspective of Psychology |
+| II | Living Well at Every Stage of Life |
+| III | Positive Emotional and Cognitive States |
+| IV | Prosocial Behaviour and Relationships |
+| V | Application of Positive Psychology |
+
+**Psychology at Workplace (MPY26-E402)**
+
+| Unit | Topics |
+|---|---|
+| I | Organisational Psychology, Employee Attitude and Behaviour |
+| II | Theories of Work Motivation |
+| III | Leadership |
+| IV | Communication in the Workplace |
+| V | Stress at the Workplace |
+
+**Forensic Psychology (MPY26-E403)**
+
+| Unit | Topics |
+|---|---|
+| I | Introduction to Forensic Psychology |
+| II | Theories of Criminal Behaviour and Psychopathy |
+| III | Psychological Assessment and Techniques of Criminal Investigation |
+| IV | Insanity, Competence and Malingering |
+| V | Child Custody, Juveniles and Victimisation |
+| VI | Interrogations, Confessions and Eyewitness Testimony |
+
+**Environmental Psychology (MPY26-E404)**
+
+| Unit | Topics |
+|---|---|
+| I | Introduction to Environmental Psychology |
+| II | Environmental Stress and the Health Benefits of Nature |
+| III | Theories of Environmental Behaviour |
+| IV | Children and the Natural Environment |
+| V | Factors Influencing Environmental Behaviour |
+
+**Sports Psychology (MPY26-E405)**
+
+| Unit | Topics |
+|---|---|
+| I | Introduction to Sports Psychology |
+| II | Attitude to Sports and Social Factors |
+| III | Arousal, Anxiety and Sporting Performance |
+| IV | Motivation and Sports |
+| V | Skill Acquisition and Expertise |
+
+**Neuropsychology (MPY26-E406)**
+
+| Unit | Topics |
+|---|---|
+| I | Introduction to Neuropsychology |
+| II | Anatomy and Functions of the Brain |
+| III | Neuropsychological Assessment and Neuroimaging |
+| IV | Neuropsychology of Cognition and Emotion |
+| V | Brain Damage, Disorders and Rehabilitation |
+
+**Qualitative Research Methods (MPY26-E407)**
+
+| Unit | Topics |
+|---|---|
+| I | Introduction to Qualitative Research |
+| II | Interviewing |
+| III | Methods of Qualitative Research I |
+| IV | Methods of Qualitative Research II |
+| V | Coding, Interpretation and Reporting |
+
+**Transpersonal Psychology (MPY26-E408)**
+
+| Unit | Topics |
+|---|---|
+| I | Introduction to Transpersonal Psychology |
+| II | Consciousness and Spirituality |
+| III | Integral Psychology |
+| IV | Neuroscience and the Transpersonal |
+| V | Transpersonal Approaches to Transformation, Healing and Wellness |
+
+**Practical (Semester 4) (MPY26-C451)**
+
+| Part | Topics |
+|---|---|
+| A | The Case Study |
+| B | The 50-Hour Internship |
+| C | Tests for Semester 4 |
+
+**Dissertation (Option 2) (MPY26-D471)**
+
+| Part | Topics |
+|---|---|
+| A | Planning the Dissertation |
+| B | Data, Ethics and Analysis |
+| C | Writing the Report and the Viva |
 
 ## Each guide includes
 
