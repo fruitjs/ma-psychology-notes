@@ -21140,6 +21140,7 @@ th { background: var(--bg); }
   function sub(tr, nums) { var i = 0; return tr.replace(/\{#\}/g, function () { return nums[i++] || ''; }); }
   function lookup(key, nums, part) {
     if (collect) { collect.add(key, part, D && D[key] !== undefined); }
+    if (D && part) { var ck = D[part + '::' + key]; if (ck === undefined) ck = D[part.replace(/\d+$/, '') + '::' + key]; if (ck !== undefined) { stats.total++; stats.hit++; return sub(ck, nums); } }
     stats.total++;
     if (D && D[key] !== undefined) { stats.hit++; return sub(D[key], nums); }
     return null;
