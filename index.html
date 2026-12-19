@@ -331,7 +331,12 @@ details > div { padding: 0 14px 14px; display: flex; flex-direction: column; gap
 .pdfic { flex: none; display: grid; place-items: center; width: 34px; height: 30px; border-radius: 6px; background: var(--c2); color: var(--on-c); font-size: 0.7rem; font-weight: 700; letter-spacing: 0.03em; }
 .pdfbtn[aria-busy="true"] { opacity: 0.7; cursor: progress; }
 @media (max-width: 600px) { .pdfbtn { flex: 1 1 100%; } }
-@media print { .pdfdl { display: none; } }
+.srcline { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; margin: 14px 0 0; padding-top: 8px; border-top: 1px solid var(--line); font-size: 0.85rem; color: var(--muted); }
+.srcline a { display: inline-flex; align-items: center; gap: 6px; min-height: 32px; color: var(--ink); text-underline-offset: 3px; }
+.srcl, .srcline a b { font-weight: 600; }
+.srcline a:focus-visible { outline: 3px solid var(--c3); outline-offset: 2px; }
+@media (max-width: 600px) { .srcline a { min-height: 44px; } .srcl, .srcbook { flex-basis: 100%; } }
+@media print { .pdfdl, .srcline a, .srcl { display: none; } }
 </style>
 
 </head>
@@ -20595,6 +20600,7 @@ th { background: var(--bg); }
   <div class="unit-head">
     <div class="eyebrow">Research Methodology · Unit IV</div>
     <h1>Research Design</h1>
+    <div class="pdfdl" role="group" aria-label="Unit IV PDFs for further reference"><span class="pdfdl-l">Download for reference</span><a class="pdfbtn" href="pdfs/research-methodology/unit-4-research-design-notes.pdf" target="_blank" rel="noopener" data-pdf="Research Methodology Unit IV - Research Design Notes.pdf"><span class="pdfic" aria-hidden="true">PDF</span><span><b>Research design: detailed notes</b><small>20 pages · 112 KB</small></span></a><a class="pdfbtn" href="pdfs/research-methodology/unit-4-research-design-questions-answers.pdf" target="_blank" rel="noopener" data-pdf="Research Methodology Unit IV - Questions and Answers.pdf"><span class="pdfic" aria-hidden="true">PDF</span><span><b>Questions with answers</b><small>7 pages · 44 KB</small></span></a></div>
     <div class="stabs" role="tablist" aria-label="Sections of Unit IV"></div>
   </div>
 
@@ -20760,6 +20766,7 @@ th { background: var(--bg); }
         <div class="concept"><span class="sym">Construct</span><p>Do the IV and DV really measure the ideas we meant them to?</p><p class="eg">Is "exam marks" a good measure of "learning"?</p></div>
         <div class="concept"><span class="sym">External</span><p>Does the result apply beyond this study?</p></div>
       </div>
+      <div class="srcline"><span class="srcl">Read more</span><a href="pdfs/research-methodology/unit-4-research-design-notes.pdf#page=1" target="_blank" rel="noopener" data-pdf="Research Methodology Unit IV - Research Design Notes.pdf"><b>Detailed notes</b><small>page 1</small></a><a href="pdfs/research-methodology/unit-4-research-design-questions-answers.pdf#page=4" target="_blank" rel="noopener" data-pdf="Research Methodology Unit IV - Questions and Answers.pdf"><b>Model answer</b><small>page 4</small></a><span class="srcbook">Textbook: A. K. Singh, Chapter 21, pp. 491–554</span></div>
     </div>
   </div>
 
@@ -20772,6 +20779,7 @@ th { background: var(--bg); }
         <div class="concept"><span class="sym">Randomised multi-group design</span><p>Three or more levels of one IV (0, 1, 2 hours of practice). Analysed with one-way ANOVA.</p></div>
       </div>
       <p class="cap"><b>+</b> No carry-over or practice effects. <b>−</b> Needs more participants; individual differences between groups add error.</p>
+      <div class="srcline"><span class="srcl">Read more</span><a href="pdfs/research-methodology/unit-4-research-design-notes.pdf#page=4" target="_blank" rel="noopener" data-pdf="Research Methodology Unit IV - Research Design Notes.pdf"><b>Detailed notes</b><small>page 4</small></a><a href="pdfs/research-methodology/unit-4-research-design-questions-answers.pdf#page=4" target="_blank" rel="noopener" data-pdf="Research Methodology Unit IV - Questions and Answers.pdf"><b>Model answer</b><small>page 4</small></a><span class="srcbook">Textbook: A. K. Singh, Chapter 21, pp. 491–554</span></div>
     </div>
     <div class="block">
       <h2>Within-group (repeated measures) designs</h2>
@@ -20790,6 +20798,7 @@ th { background: var(--bg); }
           <tr><td>Statistics</td><td>Independent t-test, ANOVA</td><td>Paired (correlated) t-test, repeated-measures ANOVA</td></tr>
         </tbody>
       </table></div>
+      <div class="srcline"><span class="srcl">Read more</span><a href="pdfs/research-methodology/unit-4-research-design-notes.pdf#page=5" target="_blank" rel="noopener" data-pdf="Research Methodology Unit IV - Research Design Notes.pdf"><b>Detailed notes</b><small>page 5</small></a><a href="pdfs/research-methodology/unit-4-research-design-questions-answers.pdf#page=4" target="_blank" rel="noopener" data-pdf="Research Methodology Unit IV - Questions and Answers.pdf"><b>Model answer</b><small>page 4</small></a><span class="srcbook">Textbook: A. K. Singh, Chapter 21, pp. 491–554</span></div>
     </div>
   </div>
 
@@ -20824,6 +20833,7 @@ th { background: var(--bg); }
         </svg>
       </figure>
       <p class="cap"><b>+</b> Efficient: tests several IVs and their interaction in one study; more like real life. <b>−</b> Many conditions need many participants; complex interactions are hard to interpret. Analysed with <b>two-way ANOVA</b>.</p>
+      <div class="srcline"><span class="srcl">Read more</span><a href="pdfs/research-methodology/unit-4-research-design-notes.pdf#page=8" target="_blank" rel="noopener" data-pdf="Research Methodology Unit IV - Research Design Notes.pdf"><b>Detailed notes</b><small>page 8</small></a><a href="pdfs/research-methodology/unit-4-research-design-questions-answers.pdf#page=5" target="_blank" rel="noopener" data-pdf="Research Methodology Unit IV - Questions and Answers.pdf"><b>Model answer</b><small>page 5</small></a><span class="srcbook">Textbook: A. K. Singh, Chapter 21, pp. 491–554</span></div>
     </div>
   </div>
 
@@ -20840,6 +20850,7 @@ th { background: var(--bg); }
         </tbody>
       </table></div>
       <p class="cap">Removes the nuisance variable's effect from error variance, making the design more sensitive. Analysed with two-way ANOVA (treatment × block).</p>
+      <div class="srcline"><span class="srcl">Read more</span><a href="pdfs/research-methodology/unit-4-research-design-notes.pdf#page=10" target="_blank" rel="noopener" data-pdf="Research Methodology Unit IV - Research Design Notes.pdf"><b>Detailed notes</b><small>page 10</small></a><a href="pdfs/research-methodology/unit-4-research-design-questions-answers.pdf#page=5" target="_blank" rel="noopener" data-pdf="Research Methodology Unit IV - Questions and Answers.pdf"><b>Model answer</b><small>page 5</small></a><span class="srcbook">Textbook: A. K. Singh, Chapter 21, pp. 491–554</span></div>
     </div>
     <div class="block">
       <h2>Matched group design</h2>
@@ -20849,6 +20860,7 @@ th { background: var(--bg); }
         <div class="concept"><h4 style="color:var(--warn)">Disadvantages</h4><ul><li>Matching is time-consuming</li><li>Can match only on a few variables</li><li>Losing one participant loses the pair</li></ul></div>
       </div>
       <p class="cap">Analysed with a <b>correlated (paired) t-test</b> for two groups.</p>
+      <div class="srcline"><span class="srcl">Read more</span><a href="pdfs/research-methodology/unit-4-research-design-notes.pdf#page=12" target="_blank" rel="noopener" data-pdf="Research Methodology Unit IV - Research Design Notes.pdf"><b>Detailed notes</b><small>page 12</small></a><a href="pdfs/research-methodology/unit-4-research-design-questions-answers.pdf#page=5" target="_blank" rel="noopener" data-pdf="Research Methodology Unit IV - Questions and Answers.pdf"><b>Model answer</b><small>page 5</small></a><span class="srcbook">Textbook: A. K. Singh, Chapter 21, pp. 491–554</span></div>
     </div>
   </div>
 
@@ -20877,6 +20889,7 @@ th { background: var(--bg); }
         <div class="concept"><span class="sym">Multiple-baseline</span><p>Start treatment at different times across behaviours, people or settings. Used when withdrawal is unethical or impossible.</p></div>
       </div>
       <p class="cap"><b>+</b> Detailed, useful in therapy, needs few participants. <b>−</b> Hard to generalise; possible carry-over.</p>
+      <div class="srcline"><span class="srcl">Read more</span><a href="pdfs/research-methodology/unit-4-research-design-notes.pdf#page=14" target="_blank" rel="noopener" data-pdf="Research Methodology Unit IV - Research Design Notes.pdf"><b>Detailed notes</b><small>page 14</small></a><a href="pdfs/research-methodology/unit-4-research-design-questions-answers.pdf#page=6" target="_blank" rel="noopener" data-pdf="Research Methodology Unit IV - Questions and Answers.pdf"><b>Model answer</b><small>page 6</small></a><span class="srcbook">Textbook: A. K. Singh, Chapter 16, pp. 433–445</span></div>
     </div>
   </div>
 
@@ -20894,6 +20907,20 @@ th { background: var(--bg); }
     <h3>Long-answer outlines</h3>
     <details><summary>Define research design. Explain its purpose and criteria. <span class="marks">10 marks</span></summary><div><ol><li>Kerlinger's definition; plan, structure, strategy.</li><li>MAX-MIN-CON.</li><li>Criteria: validity, control, generalisability, feasibility.</li></ol></div></details>
     <details><summary>Compare between-groups, within-group and factorial designs. <span class="marks">10 marks</span></summary><div><ol><li>Between vs within (table).</li><li>Factorial: main effects, interaction (draw).</li><li>Block and matched designs; single-subject (draw ABAB).</li></ol></div></details>
+    <!--refs-->
+    <h3>References</h3>
+    <ul class="refs">
+      <li>Singh, A. K. <i>Tests, measurements and research methods in behavioural sciences</i>. Bharati Bhawan.</li>
+    </ul>
+    <div class="tbl"><table>
+      <thead><tr><th>Topic</th><th>Where to read in A. K. Singh</th></tr></thead>
+      <tbody>
+        <tr><td>Research design</td><td>Chapter 21, pp. 491–554</td></tr>
+        <tr><td>Single-subject experimental research and small N research</td><td>Chapter 16, pp. 433–445</td></tr>
+      </tbody>
+    </table></div>
+    <p class="cap">Page numbers follow the edition used for these notes; in another edition, find the chapter by its title.</p>
+    <!--/refs-->
   </div>
 </section>
 
@@ -20901,6 +20928,7 @@ th { background: var(--bg); }
   <div class="unit-head">
     <div class="eyebrow">Research Methodology · Unit V</div>
     <h1>Data Collection, Report Writing and Ethics</h1>
+    <div class="pdfdl" role="group" aria-label="Unit V PDFs for further reference"><span class="pdfdl-l">Download for reference</span><a class="pdfbtn" href="pdfs/research-methodology/unit-5-data-collection-report-writing-notes.pdf" target="_blank" rel="noopener" data-pdf="Research Methodology Unit V - Data Collection and Report Writing Notes.pdf"><span class="pdfic" aria-hidden="true">PDF</span><span><b>Data collection and report writing: detailed notes</b><small>19 pages · 72 KB</small></span></a><a class="pdfbtn" href="pdfs/research-methodology/unit-5-questions-answers.pdf" target="_blank" rel="noopener" data-pdf="Research Methodology Unit V - Questions and Answers.pdf"><span class="pdfic" aria-hidden="true">PDF</span><span><b>Questions with answers</b><small>11 pages · 51 KB</small></span></a></div>
     <div class="stabs" role="tablist" aria-label="Sections of Unit V"></div>
   </div>
 
@@ -20918,6 +20946,7 @@ th { background: var(--bg); }
         <div class="concept"><h4 style="color:var(--warn)">Disadvantages</h4><ul><li>Time-consuming and costly</li><li><b>Interviewer bias</b>; social desirability</li><li>Needs trained interviewers</li></ul></div>
       </div>
       <p class="cap"><b>Tips:</b> build rapport, use neutral language, avoid leading questions, record accurately with consent.</p>
+      <div class="srcline"><span class="srcl">Read more</span><a href="pdfs/research-methodology/unit-5-data-collection-report-writing-notes.pdf#page=1" target="_blank" rel="noopener" data-pdf="Research Methodology Unit V - Data Collection and Report Writing Notes.pdf"><b>Detailed notes</b><small>page 1</small></a><a href="pdfs/research-methodology/unit-5-questions-answers.pdf#page=4" target="_blank" rel="noopener" data-pdf="Research Methodology Unit V - Questions and Answers.pdf"><b>Model answer</b><small>page 4</small></a><span class="srcbook">Textbook: A. K. Singh, Chapter 12, pp. 267–313</span></div>
     </div>
     <div class="block">
       <h2>Observation</h2>
@@ -20928,6 +20957,7 @@ th { background: var(--bg); }
         <div class="concept"><span class="sym">Structured vs unstructured</span><p>Structured uses checklists and coding schemes (time sampling, event sampling); unstructured records freely.</p></div>
         <div class="concept"><span class="sym">Problems</span><p>Observer bias, <b>reactivity</b> (people behave differently when watched: the Hawthorne effect), ethics of covert observation. Use more than one observer for <b>inter-observer reliability</b>.</p></div>
       </div>
+      <div class="srcline"><span class="srcl">Read more</span><a href="pdfs/research-methodology/unit-5-data-collection-report-writing-notes.pdf#page=2" target="_blank" rel="noopener" data-pdf="Research Methodology Unit V - Data Collection and Report Writing Notes.pdf"><b>Detailed notes</b><small>page 2</small></a><a href="pdfs/research-methodology/unit-5-questions-answers.pdf#page=5" target="_blank" rel="noopener" data-pdf="Research Methodology Unit V - Questions and Answers.pdf"><b>Model answer</b><small>page 5</small></a><span class="srcbook">Textbook: A. K. Singh, Chapter 12, pp. 282–285</span></div>
     </div>
   </div>
 
@@ -20951,6 +20981,7 @@ th { background: var(--bg); }
         <div class="concept"><span class="sym">Avoid</span><ul><li>Leading questions ("Don't you agree…")</li><li>Double-barrelled questions (two in one)</li><li>Jargon, ambiguity, double negatives</li><li>Overly long questionnaires</li></ul></div>
       </div>
       <p class="cap">Always <b>pilot test</b> the questionnaire on a small group first.</p>
+      <div class="srcline"><span class="srcl">Read more</span><a href="pdfs/research-methodology/unit-5-data-collection-report-writing-notes.pdf#page=4" target="_blank" rel="noopener" data-pdf="Research Methodology Unit V - Data Collection and Report Writing Notes.pdf"><b>Detailed notes</b><small>page 4</small></a><a href="pdfs/research-methodology/unit-5-questions-answers.pdf#page=6" target="_blank" rel="noopener" data-pdf="Research Methodology Unit V - Questions and Answers.pdf"><b>Model answer</b><small>page 6</small></a><span class="srcbook">Textbook: A. K. Singh, Chapter 12, pp. 267–313</span></div>
     </div>
     <div class="block">
       <h2>Rating scales</h2>
@@ -20970,6 +21001,7 @@ th { background: var(--bg); }
         <div class="concept"><span class="sym">Logical error</span><p>Assuming traits go together (intelligent, so hard-working).</p></div>
       </div>
       <div class="mnemonic"><span class="lbl">Remember</span><span>Rating errors are <b>H-L-C-L</b>: "<b>H</b>appy <b>L</b>ecturers <b>C</b>an't <b>L</b>ie." (Halo, Leniency, Central tendency, Logical)</span></div>
+      <div class="srcline"><span class="srcl">Read more</span><a href="pdfs/research-methodology/unit-5-data-collection-report-writing-notes.pdf#page=7" target="_blank" rel="noopener" data-pdf="Research Methodology Unit V - Data Collection and Report Writing Notes.pdf"><b>Detailed notes</b><small>page 7</small></a><a href="pdfs/research-methodology/unit-5-questions-answers.pdf#page=7" target="_blank" rel="noopener" data-pdf="Research Methodology Unit V - Questions and Answers.pdf"><b>Model answer</b><small>page 7</small></a><span class="srcbook">Textbook: A. K. Singh, Chapter 12, pp. 285–310</span></div>
     </div>
   </div>
 
@@ -21009,6 +21041,7 @@ th { background: var(--bg); }
         </tbody>
       </table></div>
       <div class="mnemonic"><span class="lbl">Remember</span><span><b>T-A-I-M-R-D-R-A</b>: "<b>T</b>en <b>A</b>nts <b>I</b>n <b>M</b>y <b>R</b>oom <b>D</b>ance <b>R</b>eally <b>A</b>wkwardly."</span></div>
+      <div class="srcline"><span class="srcl">Read more</span><a href="pdfs/research-methodology/unit-5-data-collection-report-writing-notes.pdf#page=9" target="_blank" rel="noopener" data-pdf="Research Methodology Unit V - Data Collection and Report Writing Notes.pdf"><b>Detailed notes</b><small>page 9</small></a><a href="pdfs/research-methodology/unit-5-questions-answers.pdf#page=8" target="_blank" rel="noopener" data-pdf="Research Methodology Unit V - Questions and Answers.pdf"><b>Model answer</b><small>page 8</small></a><span class="srcbook">Textbook: A. K. Singh, Chapter 24, pp. 669–679</span></div>
     </div>
     <div class="block">
       <h3>APA citation basics</h3>
@@ -21034,6 +21067,7 @@ th { background: var(--bg); }
         <div class="concept"><span class="sym">Honest reporting</span><p>No fabrication, falsification or plagiarism; credit co-authors; share data.</p></div>
       </div>
       <div class="mnemonic"><span class="lbl">Remember</span><span><b>C-W-H-C-D</b>: "<b>C</b>an <b>W</b>e <b>H</b>elp <b>C</b>lients <b>D</b>ecently?" (Consent, Withdraw, Harm, Confidentiality, Debriefing)</span></div>
+      <div class="srcline"><span class="srcl">Read more</span><a href="pdfs/research-methodology/unit-5-data-collection-report-writing-notes.pdf#page=13" target="_blank" rel="noopener" data-pdf="Research Methodology Unit V - Data Collection and Report Writing Notes.pdf"><b>Detailed notes</b><small>page 13</small></a><a href="pdfs/research-methodology/unit-5-questions-answers.pdf#page=10" target="_blank" rel="noopener" data-pdf="Research Methodology Unit V - Questions and Answers.pdf"><b>Model answer</b><small>page 10</small></a><span class="srcbook">Textbook: A. K. Singh, Chapter 15, pp. 425–427</span></div>
     </div>
     <div class="block">
       <h3>Studies that changed the rules</h3>
@@ -21060,6 +21094,24 @@ th { background: var(--bg); }
     <details><summary>Discuss interview, observation and questionnaire as methods of data collection. <span class="marks">10 marks</span></summary><div><ol><li>Interview: types, pros and cons.</li><li>Observation: types, problems.</li><li>Questionnaire vs schedule (table); question writing.</li><li>Rating scales and errors.</li></ol></div></details>
     <details><summary>Explain the structure of a research report in APA style. <span class="marks">10 marks</span></summary><div><ol><li>Hourglass (draw).</li><li>Each section with contents.</li><li>Citation examples.</li></ol></div></details>
     <details><summary>Discuss ethical issues in psychological research. <span class="marks">10 marks</span></summary><div><ol><li>Ethics committees, APA code.</li><li>Six principles with explanation.</li><li>Classic unethical studies.</li></ol></div></details>
+    <!--refs-->
+    <h3>References</h3>
+    <ul class="refs">
+      <li>Singh, A. K. <i>Tests, measurements and research methods in behavioural sciences</i>. Bharati Bhawan.</li>
+      <li>American Psychological Association. (2020). <i>Publication manual of the American Psychological Association</i> (7th ed.).</li>
+    </ul>
+    <div class="tbl"><table>
+      <thead><tr><th>Topic</th><th>Where to read in A. K. Singh</th></tr></thead>
+      <tbody>
+        <tr><td>Interview, questionnaire and schedule</td><td>Chapter 12, pp. 267–313</td></tr>
+        <tr><td>Observation as a tool of data collection</td><td>Chapter 12, pp. 282–285</td></tr>
+        <tr><td>Rating scales and errors in ratings</td><td>Chapter 12, pp. 285–310</td></tr>
+        <tr><td>Ethical problems in research</td><td>Chapter 15, pp. 425–427</td></tr>
+        <tr><td>Writing a research report and a research proposal</td><td>Chapter 24, pp. 669–679</td></tr>
+      </tbody>
+    </table></div>
+    <p class="cap">Page numbers follow the edition used for these notes; in another edition, find the chapter by its title.</p>
+    <!--/refs-->
   </div>
 </section>
 
